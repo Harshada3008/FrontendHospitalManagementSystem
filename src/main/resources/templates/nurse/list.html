@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Nurse')}"></head>
+
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+
+    <link rel="stylesheet" th:href="@{/css/nurse.css}">
+
+    <h2>Nurse Master Table</h2>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <!-- Search -->
+    <form class="toolbar" th:action="@{/nurses}" method="get">
+
+        <input name="keyword" th:value="${keyword}"
+               placeholder="Search Nurse">
+
+        <button type="submit">Search</button>
+
+        <a class="btn" th:href="@{/nurses}">Reset</a>
+
+    </form>
+
+    <!-- Add and Update Buttons -->
+    <div class="toolbar">
+
+        <button type="button" onclick="openAdd()">Add</button>
+
+        <button type="button" onclick="openUpdate()">Update</button>
+
+    </div>
+
+    <!-- Nurse Master Table -->
+    <div class="table-wrap">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Select</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Registered</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="n : ${rows}">
+
+                <td>
+                    <input type="radio" name="selectedNurse"
+                           th:value="${n.employeeId}"
+                           th:data-name="${n.name}"
+                           th:data-position="${n.position}"
+                           th:data-registered="${n.registered}">
+                </td>
+
+                <td th:text="${n.name}"></td>
+
+                <td th:text="${n.position}"></td>
+
+                <td th:text="${n.registered ? 'Yes' : 'No'}"></td>
+
+                <td>
+                    <a class="btn"
+                       th:href="@{/nurses/view(id=${n.employeeId})}">
+                        View
+                    </a>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(rows)}">
+                <td colspan="5">No records found.</td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" th:if="${page > 1 or next}">
+
+        <a class="btn" th:if="${page > 1}"
+           th:href="@{/nurses(page=${page - 1},keyword=${keyword})}">
+            Previous
+        </a>
+
+        <span th:text="'Page ' + ${page}"></span>
+
+        <a class="btn" th:if="${next}"
+           th:href="@{/nurses(page=${page + 1},keyword=${keyword})}">
+            Next
+        </a>
+
+    </div>
+
+    <!-- Add Popup -->
+    <div th:replace="~{nurse/add :: addPopup}"></div>
+
+    <!-- Update Popup -->
+    <div th:replace="~{nurse/update :: updatePopup}"></div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/nurse.js}"></script>
+
+</body>
+</html>

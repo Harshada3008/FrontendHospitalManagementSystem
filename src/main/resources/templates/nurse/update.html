@@ -1,0 +1,39 @@
+<dialog xmlns:th="http://www.thymeleaf.org"
+        th:fragment="updatePopup"
+        id="updatePopup" class="nurse-popup">
+
+    <h2>Update Nurse</h2>
+
+    <form th:action="@{/nurses/update}" method="post">
+
+        <input type="hidden" name="id" id="updateId">
+
+        <div class="field">
+            <label>Name</label>
+            <input name="name" id="updateName"
+                   maxlength="30" required>
+        </div>
+
+        <div class="field">
+            <label>Position</label>
+            <input name="position" id="updatePosition"
+                   maxlength="30" required>
+        </div>
+
+        <div class="field">
+            <label>Registered</label>
+            <select name="registered" id="updateRegistered">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+        </div>
+
+        <button type="submit">Update</button>
+
+        <button type="button" onclick="closePopup('updatePopup')">
+            Cancel
+        </button>
+
+    </form>
+
+</dialog>

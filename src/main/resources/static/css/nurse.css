@@ -1,0 +1,25 @@
+.nurse-popup {
+    width: 420px;
+    max-width: 90%;
+    padding: 25px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #0003;
+}
+
+.nurse-popup::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.nurse-popup h2 {
+    margin-top: 0;
+}
+
+.nurse-popup input,
+.nurse-popup select {
+    width: 100%;
+}
+
+.nurse-popup button {
+    margin-top: 10px;
+}

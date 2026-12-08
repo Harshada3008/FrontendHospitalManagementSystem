@@ -1,0 +1,41 @@
+<dialog xmlns:th="http://www.thymeleaf.org"
+        th:fragment="addPopup"
+        id="addPopup" class="nurse-popup">
+
+    <h2>Add Nurse</h2>
+
+    <form th:action="@{/nurses/add}" method="post">
+
+        <div class="field">
+            <label>Name</label>
+            <input name="name" maxlength="30" required>
+        </div>
+
+        <div class="field">
+            <label>Position</label>
+            <input name="position" maxlength="30" required>
+        </div>
+
+        <div class="field">
+            <label>Registered</label>
+            <select name="registered">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>SSN</label>
+            <input type="number" name="ssn"
+                   min="100000000" max="999999999" required>
+        </div>
+
+        <button type="submit">Save</button>
+
+        <button type="button" onclick="closePopup('addPopup')">
+            Cancel
+        </button>
+
+    </form>
+
+</dialog>
