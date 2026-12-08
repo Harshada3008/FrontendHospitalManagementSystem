@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Physician Update Record')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main><section class="container"><h2>Physician Update Record</h2>
+<div class="record-form"><div class="field"><label for="name">Name</label><input id="name" disabled></div><div class="actions"><button disabled>Save</button><a class="btn" th:href="@{/physicians}">Back to Master Table</a></div></div>
+<!-- Replace preview with module-specific form fields and submit action. -->
+</section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/physician.js}"></script>
+</body></html>

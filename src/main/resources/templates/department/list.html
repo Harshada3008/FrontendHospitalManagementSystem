@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Department Master Table')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main><section class="container"><h2>Department Master Table</h2>
+<div class="toolbar"><input type="search" aria-label="Search records" placeholder="Search records..." disabled><button disabled>Search</button><button disabled>Add</button><button disabled>Update</button></div>
+<div class="table-wrap"><table><thead><tr><th>Select</th><th>Name</th><th>Action</th></tr></thead><tbody><tr><td colspan="3" class="empty">Module API integration pending.</td></tr></tbody></table></div>
+<div class="pagination"><button disabled>Previous</button><span>Page 1</span><button disabled>Next</button></div>
+<!-- Add module-specific columns, radio selection and per-row View links when integrating APIs. -->
+</section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/department.js}"></script>
+</body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Procedure Associated Records')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main><section class="container"><h2>Procedure Associated Records</h2>
+<section class="association"><h3>Associated Table</h3><div class="table-wrap"><table><thead><tr><th>Details</th></tr></thead><tbody><tr><td class="empty">Associated records integration pending.</td></tr></tbody></table></div></section><a class="btn" th:href="@{/procedures}">Back to Master Table</a>
+<!-- Repeat association section for each related table. -->
+</section></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/procedure.js}"></script>
+</body></html>

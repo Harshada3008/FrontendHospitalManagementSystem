@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' | CareFlow'">CareFlow</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+</head>
+<body>
+<header th:fragment="header">
+    <div class="brand"><a class="brand-link" th:href="@{/}"><img th:src="@{/images/hospital-logo.svg}" alt="Hospital logo"><h1>CareFlow</h1></a><p>Hospital Management System</p></div>
+    <nav><span>Team 9</span><a th:href="@{/}">Home</a></nav>
+</header>
+<footer th:fragment="footer">CareFlow Hospital Management System | Team 9</footer>
+</body>
+</html>

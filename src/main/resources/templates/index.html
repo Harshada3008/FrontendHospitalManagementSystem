@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body><header th:replace="~{fragments/layout :: header}"></header>
+<main class="home-main"><section class="intro"><span class="eyebrow">TEAM 9 · CAREFLOW</span><h2>Meet Our Team</h2><p>Select a team member to explore their hospital management module.</p></section><div class="team">
+<a class="member" th:href="@{/nurses}"><span class="avatar">H<img th:src="@{/images/harshada.jpg}" alt="Harshada" onerror="this.hidden=true"></span><strong>Harshada</strong><span class="module-label">Nurse</span><span class="open-module">Open module →</span></a>
+<a class="member" th:href="@{/physicians}"><span class="avatar">H<img th:src="@{/images/himanshu.jpg}" alt="Himanshu" onerror="this.hidden=true"></span><strong>Himanshu</strong><span class="module-label">Physician</span><span class="open-module">Open module →</span></a>
+<a class="member" th:href="@{/departments}"><span class="avatar">K<img th:src="@{/images/kalyan.jpg}" alt="Kalyan" onerror="this.hidden=true"></span><strong>Kalyan</strong><span class="module-label">Department</span><span class="open-module">Open module →</span></a>
+<a class="member" th:href="@{/procedures}"><span class="avatar">P<img th:src="@{/images/purva.jpg}" alt="Purva" onerror="this.hidden=true"></span><strong>Purva</strong><span class="module-label">Procedure</span><span class="open-module">Open module →</span></a>
+<a class="member" th:href="@{/patients}"><span class="avatar">H<img th:src="@{/images/harish.jpg}" alt="Harish" onerror="this.hidden=true"></span><strong>Harish</strong><span class="module-label">Patient</span><span class="open-module">Open module →</span></a>
+</div></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>
