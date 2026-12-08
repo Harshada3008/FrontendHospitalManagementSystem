@@ -1,14 +1,1 @@
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Physician Master Table')}"></head>
-<body>
-<header th:replace="~{fragments/layout :: header}"></header>
-<main><section class="container"><h2>Physician Master Table</h2>
-<div class="toolbar"><input type="search" aria-label="Search records" placeholder="Search records..." disabled><button disabled>Search</button><button disabled>Add</button><button disabled>Update</button></div>
-<div class="table-wrap"><table><thead><tr><th>Select</th><th>Name</th><th>Action</th></tr></thead><tbody><tr><td colspan="3" class="empty">Module API integration pending.</td></tr></tbody></table></div>
-<div class="pagination"><button disabled>Previous</button><span>Page 1</span><button disabled>Next</button></div>
-<!-- Add module-specific columns, radio selection and per-row View links when integrating APIs. -->
-</section></main>
-<footer th:replace="~{fragments/layout :: footer}"></footer>
-<script th:src="@{/js/physician.js}"></script>
-</body></html>
+<!DOCTYPE html><html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Physician Master Table')}"></head><body><header th:replace="~{fragments/layout :: header}"></header><main><link rel="stylesheet" th:href="@{/css/physician.css}"><section class="container"><h2>Physician Master Table</h2><p class="error" th:if="${error}" th:text="${error}"></p><form class="toolbar" method="get" th:action="@{/physicians}"><input type="search" name="keyword" th:value="${keyword}" placeholder="Search records"><button>Search</button></form><div class="toolbar"><button type="button" onclick="openAdd()">Add</button><button type="button" onclick="openUpdate()" th:disabled="${#lists.isEmpty(rows)}">Update</button></div><div class="table-wrap"><table><thead><tr><th>Select</th><th>Name</th><th>Position</th><th>Action</th></tr></thead><tbody><tr th:each="r : ${rows}"><td><input type="radio" name="selectedRecord" th:value="${r['employeeId']}" aria-label="Select record"></td><td th:text="${r['name']}"></td><td th:text="${r['position']}"></td><td><a class="btn" th:href="@{/physicians/view(id=${r['employeeId']})}">View</a></td></tr><tr th:if="${#lists.isEmpty(rows)}"><td colspan="4" class="empty">No records found.</td></tr></tbody></table></div><div class="pagination" th:if="${page > 1 or next}"><a class="btn" th:if="${page > 1}" th:href="@{/physicians(page=${page-1},keyword=${keyword})}">Previous</a><span th:text="'Page ' + ${page}"></span><a class="btn" th:if="${next}" th:href="@{/physicians(page=${page+1},keyword=${keyword})}">Next</a></div><div th:replace="~{physician/add :: addPopup}"></div><div th:replace="~{physician/update :: updatePopup}"></div></section></main><footer th:replace="~{fragments/layout :: footer}"></footer><script th:src="@{/js/physician.js}"></script></body></html>
