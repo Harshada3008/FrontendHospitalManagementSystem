@@ -1,1 +1,5 @@
-/* Reserved for optional module-specific styles. Shared theme is common.css. */
+.physician-popup { width: 420px; max-width: 90%; max-height: 90vh; overflow: auto; padding: 25px; border: none; border-radius: 12px; box-shadow: 0 8px 30px #0003; }
+.physician-popup::backdrop { background: rgba(0,0,0,.5); }
+.physician-popup h2 { margin-top: 0; }
+.physician-popup input, .physician-popup select { width: 100%; }
+.physician-popup button { margin-top: 10px; }

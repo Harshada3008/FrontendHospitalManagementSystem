@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Physician Add Record')}"></head>
-<body>
-<header th:replace="~{fragments/layout :: header}"></header>
-<main><section class="container"><h2>Physician Add Record</h2>
-<div class="record-form"><div class="field"><label for="name">Name</label><input id="name" disabled></div><div class="actions"><button disabled>Save</button><a class="btn" th:href="@{/physicians}">Back to Master Table</a></div></div>
-<!-- Replace preview with module-specific form fields and submit action. -->
-</section></main>
-<footer th:replace="~{fragments/layout :: footer}"></footer>
-<script th:src="@{/js/physician.js}"></script>
-</body></html>
+<dialog xmlns:th="http://www.thymeleaf.org" th:fragment="addPopup" id="addPopup" class="physician-popup">
+<h2>Add Physician</h2>
+<form id="addForm" class="record-form" method="post" th:action="@{/physicians/add}"><label class="field">Name<input name="name" type="text" maxlength="30" required></label><label class="field">Position<input name="position" type="text" maxlength="30" required></label><label class="field">SSN<input name="ssn" type="number" min="100000000" max="999999999" required></label><button type="submit">Save</button> <button type="button" onclick="closePopup('addPopup')">Cancel</button></form>
+</dialog>
