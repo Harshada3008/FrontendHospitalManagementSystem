@@ -1,12 +1,125 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Nurse Associated Records')}"></head>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Nurse Details')}"></head>
+
 <body>
+
 <header th:replace="~{fragments/layout :: header}"></header>
-<main><section class="container"><h2>Nurse Associated Records</h2>
-<section class="association"><h3>Associated Table</h3><div class="table-wrap"><table><thead><tr><th>Details</th></tr></thead><tbody><tr><td class="empty">Associated records integration pending.</td></tr></tbody></table></div></section><a class="btn" th:href="@{/nurses}">Back to Master Table</a>
-<!-- Repeat association section for each related table. -->
-</section></main>
+
+<main class="container">
+
+    <h2>Nurse Associated Records</h2>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <div th:if="${record != null}">
+
+        <p>
+            <strong>Name:</strong>
+            <span th:text="${record.name}"></span>
+        </p>
+
+        <p>
+            <strong>Position:</strong>
+            <span th:text="${record.position}"></span>
+        </p>
+
+        <p>
+            <strong>Registered:</strong>
+            <span th:text="${record.registered ? 'Yes' : 'No'}"></span>
+        </p>
+
+    </div>
+
+    <div th:if="${details != null}">
+
+        <!-- Appointment Table -->
+        <section class="association">
+
+            <h3>Appointment</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Examination Room</th>
+                    </tr>
+
+                    <tr th:each="a : ${details.appointments}">
+                        <td th:text="${a.starto}"></td>
+                        <td th:text="${a.endo}"></td>
+                        <td th:text="${a.examinationRoom}"></td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(details.appointments)}">
+                        <td colspan="3">No appointments found.</td>
+                    </tr>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- On Call Table -->
+        <section class="association">
+
+            <h3>On Call</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Block Floor</th>
+                        <th>Block Code</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                    </tr>
+
+                    <tr th:each="o : ${details.onCall}">
+                        <td th:text="${o.blockFloor}"></td>
+                        <td th:text="${o.blockCode}"></td>
+                        <td th:text="${o.onCallStart}"></td>
+                        <td th:text="${o.onCallEnd}"></td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(details.onCall)}">
+                        <td colspan="4">No on-call records found.</td>
+                    </tr>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Undergoes Table -->
+        <section class="association">
+
+            <h3>Undergoes</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Procedure Date</th>
+                    </tr>
+
+                    <tr th:each="u : ${details.undergoes}">
+                        <td th:text="${u.dateUndergoes}"></td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(details.undergoes)}">
+                        <td>No procedure records found.</td>
+                    </tr>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+
+    <a class="btn" th:href="@{/nurses}">Back</a>
+
+</main>
+
 <footer th:replace="~{fragments/layout :: footer}"></footer>
-<script th:src="@{/js/nurse.js}"></script>
-</body></html>
+
+</body>
+</html>
