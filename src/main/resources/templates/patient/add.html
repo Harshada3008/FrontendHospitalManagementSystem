@@ -1,0 +1,12 @@
+<dialog xmlns:th="http://www.thymeleaf.org" th:fragment="addPopup" id="addPopup" class="patient-popup">
+<h2>Add Patient</h2>
+<form id="addForm" class="record-form" method="post" th:action="@{/patients/add}">
+<label class="field">SSN<input name="ssn" type="number" min="100000000" max="999999999" required></label>
+<label class="field">Name<input name="name" maxlength="30" required></label>
+<label class="field">Address<input name="address" maxlength="30" required></label>
+<label class="field">Phone<input name="phone" maxlength="30" minlength="7" required></label>
+<label class="field">Insurance number<input name="insuranceId" type="number" min="1" required></label>
+<p class="error" th:if="${physicianError}" th:text="${physicianError}"></p>
+<label class="field">Primary care physician<select name="pcp" required><option value="">Select physician</option><option th:each="p : ${physicians}" th:value="${p['employeeId']}" th:text="${p['name']}"></option></select></label>
+<button type="submit" th:disabled="${#lists.isEmpty(physicians)}">Save</button> <button type="button" onclick="closePopup('addPopup')">Cancel</button></form>
+</dialog>
