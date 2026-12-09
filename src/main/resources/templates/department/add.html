@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Department | CareFlow</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/department.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <section class="container">
+        <p class="breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/departments}">Department</a> / Add</p>
+
+        <div class="page-head">
+            <div>
+                <h2>Add Department</h2>
+                <p class="subtitle">Enter the department name and choose its head physician.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-error" role="alert" th:if="${error}" th:text="${error}"></div>
+
+        <form class="form-card" method="post" th:action="@{/departments/add}">
+            <label class="field">Name
+                <input name="name" maxlength="30" th:value="${record['name']}" data-counter required autocomplete="off">
+                <span class="hint" id="name-count">Maximum 30 characters</span>
+            </label>
+            <label class="field">Head physician
+                <select name="headId" required>
+                    <option value="">-- Select head physician --</option>
+                    <option th:each="h : ${heads}" th:value="${h['employeeId']}" th:text="${h['name']}"
+                            th:selected="${record['headId'] == h['employeeId']}"></option>
+                </select>
+                <span class="hint">Choose the physician who heads this department.</span>
+            </label>
+            <div class="form-actions">
+                <button type="submit">Save</button>
+                <a class="btn btn-outline" th:href="@{/departments}">Back</a>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/department.js}"></script>
+</body>
+</html>
