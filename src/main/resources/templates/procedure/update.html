@@ -1,0 +1,4 @@
+<dialog xmlns:th="http://www.thymeleaf.org" th:fragment="updatePopup" id="updatePopup" class="procedure-popup">
+<h2>Update Procedure</h2>
+<form id="updateForm" class="record-form" method="post" th:action="@{/procedures/update}"><input type="hidden" name="id"><label class="field">Name<input name="name" type="text" maxlength="30" required></label><label class="field">Cost<input name="cost" type="number" min="0" step="0.01" required></label><button type="submit">Save</button> <button type="button" onclick="closePopup('updatePopup')">Cancel</button></form>
+</dialog>

@@ -1,0 +1,5 @@
+.procedure-popup { width: 420px; max-width: 90%; max-height: 90vh; overflow: auto; padding: 25px; border: none; border-radius: 12px; box-shadow: 0 8px 30px #0003; }
+.procedure-popup::backdrop { background: rgba(0,0,0,.5); }
+.procedure-popup h2 { margin-top: 0; }
+.procedure-popup input, .procedure-popup select { width: 100%; }
+.procedure-popup button { margin-top: 10px; }
