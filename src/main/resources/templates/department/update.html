@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>View Department | CareFlow</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/department.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <section class="container">
+        <p class="breadcrumb"><a th:href="@{/}">Home</a> / <a th:href="@{/departments}">Department</a> / Details</p>
+
+        <div class="alert alert-error" role="alert" th:if="${error}" th:text="${error}"></div>
+
+        <div th:if="${details != null}">
+            <div class="page-head">
+                <div>
+                    <div class="title-row">
+                        <h2 th:text="${details['name']}">Department</h2>
+                    </div>
+                    <p class="subtitle">Department information and the physicians affiliated with it.</p>
+                </div>
+                <div class="head-actions">
+                    <a class="btn" th:if="${details['departmentId'] != null}"
+                       th:href="@{/departments/update(id=${details['departmentId']})}">Update</a>
+                    <a class="btn btn-outline" th:href="@{/departments}">Back to Master Table</a>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <p class="label">Head physician</p>
+                    <div class="person">
+                        <span class="avatar-sm" th:text="${#strings.isEmpty(details['headName']) ? '?' : #strings.toUpperCase(#strings.substring(details['headName'], 0, 1))}"></span>
+                        <p class="value" th:text="${#strings.isEmpty(details['headName']) ? 'N/A' : details['headName']}"></p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Head position</p>
+                    <p class="value" th:text="${details['headPosition'] ?: 'N/A'}"></p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Affiliated physicians</p>
+                    <p class="value" th:text="${#lists.size(details['affiliatedPhysicians'])}"></p>
+                </div>
+            </div>
+
+            <section class="association">
+                <div class="section-title">
+                    <h3>Affiliated Physicians</h3>
+                    <span class="count-badge" th:text="${#lists.size(details['affiliatedPhysicians'])}"></span>
+                </div>
+                <div class="table-wrap">
+                    <table class="view-table">
+                        <thead>
+                        <tr>
+                            <th>Physician Name</th>
+                            <th>Position</th>
+                            <th>Primary Affiliation</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="p : ${details['affiliatedPhysicians']}">
+                            <td>
+                                <div class="person">
+                                    <span class="avatar-sm" th:text="${#strings.isEmpty(p['name']) ? '?' : #strings.toUpperCase(#strings.substring(p['name'], 0, 1))}"></span>
+                                    <span th:text="${p['name']}"></span>
+                                </div>
+                            </td>
+                            <td th:text="${p['position']}"></td>
+                            <td>
+                                <span class="pill" th:classappend="${p['primaryAffiliation']} ? 'pill-yes' : 'pill-no'"
+                                      th:text="${p['primaryAffiliation']} ? 'Primary' : 'Not primary'"></span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(details['affiliatedPhysicians'])}">
+                            <td colspan="3">
+                                <div class="empty-state">
+                                    <strong>No affiliated physicians</strong>
+                                    No physician is linked to this department yet.
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <p th:if="${details == null}">
+            <a class="btn btn-outline" th:href="@{/departments}">Back</a>
+        </p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

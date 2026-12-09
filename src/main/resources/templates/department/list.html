@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Department Master Table | CareFlow</title>
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/department.css}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <section class="container">
+        <p class="breadcrumb"><a th:href="@{/}">Home</a> / Department</p>
+
+        <div class="page-head">
+            <div>
+                <h2>Department Master Table</h2>
+                <p class="subtitle">Search departments, view their affiliated physicians, or add and update a department.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-error" role="alert" th:if="${error}" th:text="${error}"></div>
+
+        <form class="panel-bar" method="get" th:action="@{/departments}">
+            <div class="search-box">
+                <input type="search" name="keyword" th:value="${keyword}" placeholder="Search by department or head physician" aria-label="Search departments">
+            </div>
+            <button type="submit">Search</button>
+            <a class="btn btn-outline" th:if="${!#strings.isEmpty(keyword)}" th:href="@{/departments}">Clear</a>
+            <a class="btn add-btn" th:href="@{/departments/add}">+ Add Department</a>
+        </form>
+
+        <div class="meta-row">
+            <span class="stat-chip">Total records <strong th:text="${totalRecords}">0</strong></span>
+        </div>
+
+        <div class="table-wrap">
+            <table class="dept-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Head physician</th>
+                    <th class="col-actions">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${rows}">
+                    <td><a class="dept-name" th:href="@{/departments/view(id=${r['departmentId']})}" th:text="${r['name']}"></a></td>
+                    <td>
+                        <div class="person">
+                            <span class="avatar-sm" th:text="${#strings.isEmpty(r['headName']) ? '?' : #strings.toUpperCase(#strings.substring(r['headName'], 0, 1))}"></span>
+                            <span th:text="${r['headName']}"></span>
+                        </div>
+                    </td>
+                    <td class="col-actions">
+                        <div class="row-actions">
+                            <a class="btn btn-sm btn-outline" th:href="@{/departments/view(id=${r['departmentId']})}">View</a>
+                            <a class="btn btn-sm" th:href="@{/departments/update(id=${r['departmentId']})}">Update</a>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="empty-row" th:if="${#lists.isEmpty(rows)}">
+                    <td colspan="3">
+                        <div class="empty-state">
+                            <strong>No records found</strong>
+                            Try a different search, or add a new department.
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- bottom of the page: Previous on the left, page numbers in the middle, Next on the right -->
+        <div th:if="${totalPages > 0}">
+            <nav class="pager" aria-label="Pagination">
+                <a class="page-link pager-prev" th:if="${page > 1}"
+                   th:href="@{/departments(page=${page-1},keyword=${keyword})}">&larr; Previous</a>
+                <span class="page-link pager-prev is-disabled" th:if="${page <= 1}">&larr; Previous</span>
+
+                <div class="pager-numbers">
+                    <th:block th:each="n : ${#numbers.sequence(1, totalPages)}">
+                        <span class="page-current" th:if="${n == page}" th:text="${n}"></span>
+                        <a class="page-link" th:if="${n != page and (n == 1 or n == totalPages or (n >= page - 2 and n <= page + 2))}"
+                           th:href="@{/departments(page=${n},keyword=${keyword})}" th:text="${n}"></a>
+                    </th:block>
+                </div>
+
+                <a class="page-link pager-next" th:if="${next}"
+                   th:href="@{/departments(page=${page+1},keyword=${keyword})}">Next &rarr;</a>
+                <span class="page-link pager-next is-disabled" th:if="${!next}">Next &rarr;</span>
+            </nav>
+            <p class="pager-info" th:if="${!#lists.isEmpty(rows)}"
+               th:text="${'Showing ' + ((page - 1) * size + 1) + ' to ' + ((page - 1) * size + #lists.size(rows)) + ' of ' + totalRecords}"></p>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/department.js}"></script>
+</body>
+</html>
